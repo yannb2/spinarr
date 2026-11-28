@@ -25,8 +25,17 @@ public class ToolCatalogTests
         const string page = "<a href=\"libcdio-2.1.0.tar.bz2\">libcdio-2.1.0.tar.bz2</a> <a href=\"libcdio-2.2.0.tar.bz2.sig\">"
                             + "libcdio-2.2.0.tar.bz2.sig</a> <a>libcdio-paranoia-10.2+2.0.1.tar.bz2</a> <a>libcdio-paranoia-10.2+2.0.2.tar.bz2</a>";
 
-        Assert.AreEqual("2.2.0", ToolCatalog.HighestOnPage(Tool("libcdio").UpstreamPattern!, page));
         Assert.AreEqual("10.2+2.0.2", ToolCatalog.HighestOnPage(Tool("cd_paranoia").UpstreamPattern!, page));
+    }
+
+    [TestMethod]
+    public void FindsTheNewestLibcdioOnTheReleaseFeed()
+    {
+        const string feed = "<link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/libcdio/libcdio/releases/tag/2.4.0\"/>"
+                            + "<link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/libcdio/libcdio/releases/tag/2.3.0.rc1\"/>"
+                            + "<link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/libcdio/libcdio/releases/tag/2.3.0\"/>";
+
+        Assert.AreEqual("2.4.0", ToolCatalog.HighestOnPage(Tool("libcdio").UpstreamPattern!, feed));
     }
 
     [TestMethod]

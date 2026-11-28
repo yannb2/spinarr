@@ -32,8 +32,10 @@ class Tool:
 
 
 TOOLS = [
-    Tool("LIBCDIO_VERSION", "libcdio", "https://ftp.gnu.org/gnu/libcdio/",
-         r"libcdio-(\d+\.\d+\.\d+)\.tar\.bz2", notes="https://github.com/libcdio/libcdio/blob/master/NEWS.md"),
+    # libcdio releases moved to GitHub with 2.2.0 (GNU's ftp stops at 2.1.0): the release feed lists
+    # the tags; release candidates (2.3.0.rc1) don't match.
+    Tool("LIBCDIO_VERSION", "libcdio", "https://github.com/libcdio/libcdio/releases.atom",
+         r"/releases/tag/(\d+\.\d+\.\d+)\"", notes="https://github.com/libcdio/libcdio/blob/master/NEWS.md"),
     Tool("LIBCDIO_PARANOIA_VERSION", "cd-paranoia", "https://ftp.gnu.org/gnu/libcdio/",
          r"libcdio-paranoia-(\d+\.\d+\+\d+\.\d+\.\d+)\.tar\.bz2",
          notes="https://github.com/libcdio/libcdio-paranoia/blob/master/NEWS.md"),
