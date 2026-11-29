@@ -67,7 +67,7 @@ create and approve pull requests").
 
 | Tool | Pin | Where from |
 | --- | --- | --- |
-| libcdio | `LIBCDIO_VERSION` | GNU tarball, built in the image |
+| libcdio | `LIBCDIO_VERSION` | GitHub release tarball (GNU's ftp stops at 2.1.0), built in the image |
 | cd-paranoia | `LIBCDIO_PARANOIA_VERSION` | GNU tarball, built in the image |
 | cdrdao, FLAC | none | Ubuntu packages of the base image |
 

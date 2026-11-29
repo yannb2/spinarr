@@ -1,10 +1,11 @@
 # Spinarr: the app plus every tool it drives, each at a pinned version.
 # The weekly "Tool updates" workflow bumps these ARG lines in a pull request; nothing updates on its own.
-ARG LIBCDIO_VERSION=2.1.0
+ARG LIBCDIO_VERSION=2.4.0
 ARG LIBCDIO_PARANOIA_VERSION=10.2+2.0.2
 
-# libcdio and cd-paranoia from GNU's tarballs, so the pinned versions are the ones that run (Ubuntu's
-# packages lag behind). Built on the same Ubuntu as the final image, into /usr.
+# libcdio and cd-paranoia from their release tarballs, so the pinned versions are the ones that run (Ubuntu's
+# packages lag behind). libcdio releases are on GitHub since 2.2.0 (GNU's ftp stops at 2.1.0); cd-paranoia
+# is still on GNU's ftp. Built on the same Ubuntu as the final image, into /usr.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-resolute AS cdio
 ARG LIBCDIO_VERSION
 ARG LIBCDIO_PARANOIA_VERSION
@@ -13,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 RUN set -eux; \
-    curl -fsSL "https://ftp.gnu.org/gnu/libcdio/libcdio-${LIBCDIO_VERSION}.tar.bz2" | tar -xj; \
+    curl -fsSL "https://github.com/libcdio/libcdio/releases/download/${LIBCDIO_VERSION}/libcdio-${LIBCDIO_VERSION}.tar.bz2" | tar -xj; \
     cd "libcdio-${LIBCDIO_VERSION}"; \
     autoreconf -fi; \
     ./configure --prefix=/usr --disable-dependency-tracking --disable-cxx --disable-example-progs --disable-static; \

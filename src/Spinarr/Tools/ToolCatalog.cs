@@ -66,7 +66,8 @@ public static partial class ToolCatalog
             VersionFile = "/usr/lib/pkgconfig/libcdio.pc",
             VersionPattern = PkgConfigVersion(),
             Upstream = UpstreamKind.Page,
-            UpstreamSource = "https://ftp.gnu.org/gnu/libcdio/",
+            // Releases moved to GitHub with 2.2.0 (GNU's ftp stops at 2.1.0).
+            UpstreamSource = "https://github.com/libcdio/libcdio/releases.atom",
             UpstreamPattern = LibcdioUpstream(),
             ReleaseNotes = "https://github.com/libcdio/libcdio/blob/master/NEWS.md"
         },
@@ -111,7 +112,8 @@ public static partial class ToolCatalog
     [GeneratedRegex(@"libcdio-paranoia-(\d+\.\d+\+\d+\.\d+\.\d+)\.tar\.bz2")]
     private static partial Regex ParanoiaUpstream();
 
-    [GeneratedRegex(@"libcdio-(\d+\.\d+\.\d+)\.tar\.bz2")]
+    // Release tags in the feed (…/releases/tag/2.4.0"); release candidates (2.3.0.rc1) don't match.
+    [GeneratedRegex(@"/releases/tag/(\d+\.\d+\.\d+)""")]
     private static partial Regex LibcdioUpstream();
 
     [GeneratedRegex(@"(?m)^Version:\s*(\S+)")]
